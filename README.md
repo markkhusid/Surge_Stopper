@@ -42,8 +42,10 @@ Stated because the drawing does not give them: 1% on R1, R2, R5, R6, R10, and R3
 | 09 | Supply budget at 12 V and 92 V, both loads |
 | 10 | Piecewise waveform with the nominal LTspice V(OUT) overlaid |
 | 11 | Shorts, hold-up, reverse input, and the −2 retry |
-| 12 | KiTherm, Q1 and Q2, 12 V conduction loss only |
-| 13 | BetterSPICE behavioral transient, with the circuit animating |
+| 12 | KiCad board, one copper layer at a time |
+| 13 | Backplane placement and routing, from the saved board steps |
+| 14 | KiTherm, Q1 and Q2, 12 V conduction loss only |
+| 15 | BetterSPICE of the imported hand-drawn sheet |
 
 Notebook 05 turns on `RUN_LTSPICE_NOM`, `RUN_LTSPICE_WC`, and `RUN_LTSPICE_MC`. `N_LTSPICE_MC` is 20 there and 10 in the other notebooks, which leave the three flags off. The worst-case decks are FB high, FB low, R3 high, R3 low, C2 min, C2 max, the UV divider at its rising maximum, and the OV divider at its rising minimum. The macromodel keeps its own FB and sense boxes. A finished raw whose deck digest matches is reused unless `FORCE_RERUN` is set.
 

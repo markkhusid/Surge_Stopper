@@ -72,6 +72,7 @@
     "analysis.py": "b736849154f98bf227d9bdab7e1bdd0cefcdebf978d44ada1384cada0ed307d7",
     "artifacts.py": "0659846b87f3b6b5559b15597f4ae4a7033430537fa3b78bbeeaaa3e6a99d1bc",
     "betterspice_circuit.py": "f3660164cf96d86a5ea6d84962635f0aa44e4af7bb5645a245d094b540924a48",
+    "board_views.py": "db7c6b5d4ced5201fb2050428466b83e228848c5cd5ae507dffd910b678ce8f1",
     "ltspice_deck.py": "d12364dc46986c6af6585e6299053f2a584cdebcf385f53a157fe6b9dde51e2b",
     "ltspice_io.py": "322c4027039007efeca0043357ceb74fa34bf36b9ab17f198f13c702552efff0",
     "monte_carlo.py": "437b3ece11b5d410da114c5a824877f36907fa749212f995b56190ba9fe8244e",
@@ -80,16 +81,16 @@
     "params.py": "cb33dec4c59131d3897bade4bd753e8dceb5dda259e956a0e104f56abd914521",
     "plots.py": "4047e0dae07555deb40b2a2bea5afa96cba1492a356a792b59f9624da366d967",
     "provenance.py": "6ff4693ab804c59395e491180a93160ba5d8dcdf265970e66833783acb2e5546",
-    "reporting.py": "e983c001eff633250b05629659c8393f8ffc12fd28dc0ebb0b40c71d18ecdb24",
+    "reporting.py": "e4f28f5c26cf1faad87362010b9c8589a9f0c8046d376fa7c3c06301228c9096",
     "schematic.py": "9e6ac7658edcf59b79f39dc85c69eb909af85830851e2fabb1e73fc78961a812",
     "sensitivity.py": "e8c72c7d325e3cfdd538bd80b1c7d73a96fbbbc9b566b221d68c2cfabfc4422d",
     "simulate.py": "4e0ab9e90074b9b44d3a9e385a0115b3dd5271c719a94374f01f75e86cec13b3",
     "supply_budget.py": "d921e5e23da052db04a3c9a149f31f000fcbf5de51a01b088f0429c01efee893",
     "temperature.py": "92bb9c6bb0bfa3e2542944c591cea837bac2df54b7e8b2cd678c199a40a65f96",
     "thermal.py": "792a9f4e049742902cf328a782518024ecfaa2b64cc9433d9728fc8ba3352e8c",
-    "thermal_view.py": "b5e34d9fc33779993d2a0876e88bcf2135e00e3dff9b5c0029b240c0db17ecc5",
+    "thermal_view.py": "9c5232cf68f1ab2d8f990cb9d5c30322018a89c1e5de419efe6a8fa32f5de309",
     "timedomain.py": "7f9fc3c4cacfb37b55187ef8ceb21c88402a00970b86e2b975d2b0b575b36aa5",
-    "transient_thermal.py": "41b7c29a965747749f90315831de61d484ff43abb1cab98f146a0acc521ec66f",
+    "transient_thermal.py": "f97409c14dbdb034427eaec7ee9f79274c7a0e67de4b66058bcfc04c9cf71431",
     "worst_case.py": "76acd97399fc971ef51f711a47c9bfc9ee93a387b5e42aa76bafa079cbb287b0",
     "notebook_sources": "b52752d4f70d4a603ad494a68620df0af9606ffc962ed6e9ee8c3dcb1e186d90"
   },
@@ -100,8 +101,8 @@
     "pandas": "2.2.3+dfsg",
     "matplotlib": "3.10.1+dfsg1"
   },
-  "fingerprint": "5a774cbf6584d633c525969f8db578bc51d9bb88887b80bbb0f8ffd3dacf3e0d",
-  "created_utc": "2026-12-26T04:19:41.970810+00:00",
+  "fingerprint": "114c2151daae5e5b3ccfcc46e691f13ccc2f3631961a0d4772d710a213c2828a",
+  "created_utc": "2026-12-26T19:15:38.269866+00:00",
   "results": {},
   "design_checks": [
     {

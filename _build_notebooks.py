@@ -695,10 +695,83 @@ plots.show(plots.plot_faults(names, fault_ms, FIG / '11_faults.png', hold_ms))
     ]
 
 
+def nb_pcb() -> list[dict]:
+    return [
+        md(
+            """# 12 — KiCad board, layer by layer
+
+The finished board is `kicad/surge_stopper.kicad_pcb`, 70 mm by 50 mm, 1.6 mm, four copper layers. Backplane placed the twenty footprints and routed them. The steps are in notebook 13. This page is the finished layout, one layer at a time.
+
+Every plot uses the same axes: x to the right, y downward, the KiCad editor direction. F.Cu carries most of the tracks. In1.Cu is the ground zone. In2.Cu has a few tracks and no pour. B.Cu is drawn in the same orientation, not mirrored.
+
+"""
+            + READ
+        ),
+        md("## Setup\n\n### Editable BOM"),
+        code(boot_source()),
+        md("## Results"),
+        code(
+            """from surge_stopper_design import board_views
+layers = board_views.layer_plots(FIG, force=FORCE_RERUN)
+order = ('top', 'f_cu', 'in1', 'in2', 'b_cu')
+names = {
+    'top': 'Top copper and silkscreen',
+    'f_cu': 'F.Cu',
+    'in1': 'In1.Cu, ground zone',
+    'in2': 'In2.Cu',
+    'b_cu': 'B.Cu, same axes as the top',
+}
+for key in order:
+    print(names[key])
+    plots.show(layers[key])
+movie = board_views.routing_movie(FIG / '13_backplane_routing.gif', FIG, force=FORCE_RERUN)
+print('First placement. The parts are not in their final spots yet.')
+plots.show(movie['placed'])
+print('Final positions, with routing just started.')
+plots.show(movie['tracks'])
+print('Finished top copper.')
+plots.show(movie['finished'])
+"""
+        ),
+        md("## Limits\n\nA pass on this page is the listed check against the rating on the BOM. It is not loop stability, a Kelvin-layout proof, or a hardware qualification.\n\n## Verdict"),
+        verdict_cell("12_kicad_pcb.ipynb"),
+    ]
+
+
+def nb_route() -> list[dict]:
+    return [
+        md(
+            """# 13 — Backplane placement and routing
+
+Backplane routed this board. The live window was not recorded, so there is no screen capture of the router running. What was saved is the board file after each step, in the KiCad git history under `kicad/`. This page plots those files in order and plays them as a movie.
+
+The session started from an empty 70 mm by 50 mm board, placed the twenty footprints, grew the top copper, cleared it once, then routed again. The large step put on most of the nets and the vias. The inner ground zone came in near the end. The captions on the frames are those steps. The picture is F.Cu, the silkscreen, and the board edge, in the same orientation as notebook 12.
+
+"""
+            + READ
+        ),
+        md("## Setup\n\n### Editable BOM"),
+        code(boot_source()),
+        md("## Results"),
+        code(
+            """from surge_stopper_design import board_views
+movie = board_views.routing_movie(FIG / '13_backplane_routing.gif', FIG, force=FORCE_RERUN)
+print('The movie is the saved board at each Backplane step. It is not a recording of the Backplane window.')
+plots.show(movie['gif'])
+for key in ('placed', 'tracks', 'vias', 'finished'):
+    print(key)
+    plots.show(movie[key])
+"""
+        ),
+        md("## Limits\n\nA pass on this page is the listed check against the rating on the BOM. It is not loop stability, a Kelvin-layout proof, or a hardware qualification.\n\n## Verdict"),
+        verdict_cell("13_backplane_routing.ipynb"),
+    ]
+
+
 def nb12() -> list[dict]:
     return [
         md(
-            """# 12 — KiTherm, Q1 and Q2 at the 12 V conduction loss
+            """# 14 — KiTherm, Q1 and Q2 at the 12 V conduction loss
 
 KiTherm is a steady-state solve. The heat sources are the 12 V I²RDS(on) losses at maximum RDS(on), from `thermal.conduction_12v`. Surge power is not a heat source here. A steady-state model of the 92 V pulse would report a temperature the pulse never reaches.
 
@@ -724,12 +797,17 @@ The surge is a separate Elmer solve on the same baseline mesh. gmsh is not asked
             """from surge_stopper_design import thermal, artifacts
 loss = thermal.conduction_12v(p)
 print('KiTherm powers, watt:', {k: round(v, 5) for k, v in loss.items()})
+from surge_stopper_design import board_views
+print('Layout and temperature use the same axes. x increases to the right. y increases downward. Q1 is the lower-left package. Q2 is to its right.')
+plots.show(board_views.layer_plots(FIG, force=FORCE_RERUN)['top'])
+plots.show(board_views.aligned_thermal(FIG / '14_thermal_top.png', 'top', force=FORCE_RERUN))
+plots.show(board_views.aligned_thermal(FIG / '14_thermal_bottom.png', 'bottom', force=FORCE_RERUN))
+print('Fine mesh of the same board. Q1 is still the lower-left package.')
+plots.show(board_views.aligned_thermal(FIG / '14_thermal_fine_top.png', 'top', FORCE_RERUN, 'fine'))
 iso, top = artifacts.kicad_board(FIG / '12_pcb_iso.png', FIG / '12_pcb_top.png', force=FORCE_RERUN)
 plots.show(iso)
 plots.show(top)
-maps = artifacts.kitherm_report(p, force=FORCE_RERUN)
-for key in ('baseline_top', 'baseline_bottom', 'fine_top', 'summary'):
-    plots.show(maps[key])
+artifacts.kitherm_report(p, force=FORCE_RERUN)
 base = json.loads((ROOT / 'results' / 'kitherm' / 'baseline_results.json').read_text())
 fine = json.loads((ROOT / 'results' / 'kitherm' / 'fine_results.json').read_text())
 tabs = json.loads((ROOT / 'results' / 'kitherm' / 'baseline_tabs.json').read_text())
@@ -784,14 +862,14 @@ else:
 """
         ),
         md("## Limits\n\nA pass on this page is the listed check against the rating on the BOM. It is not loop stability, a Kelvin-layout proof, or a hardware qualification.\n\n## Verdict"),
-        verdict_cell("12_kitherm_mosfets.ipynb"),
+        verdict_cell("14_kitherm_mosfets.ipynb"),
     ]
 
 
 def nb13() -> list[dict]:
     return [
         md(
-            """# 13 — BetterSPICE of the hand-drawn sheet
+            """# 15 — BetterSPICE of the hand-drawn sheet
 
 `bspice import` reads `LTSpice/LTC4364-2_nominal.asc`. The first solve uses that sheet as imported, including the hand-drawn PWL: 0 V, 12 V at 10 µs, hold until 100.01 ms, step to 92 V at 100.02 ms, then a ramp back to 12 V at 350.02 ms. LTspice writes the second and third times as `+10u` and `+250m`. The importer stored the second `+10u` as an absolute 10 µs, which makes time go backwards, so the points written into the imported file are those same absolute times. The `.asc` is not edited.
 
@@ -832,7 +910,7 @@ print('bspice report --svg expects an SVG the editor already wrote. It does not 
 """
         ),
         md("## Limits\n\nA pass on this page is the listed check against the rating on the BOM. It is not loop stability, a Kelvin-layout proof, or a hardware qualification.\n\n## Verdict"),
-        verdict_cell("13_betterspice.ipynb"),
+        verdict_cell("15_betterspice.ipynb"),
     ]
 
 
@@ -848,8 +926,10 @@ def main() -> None:
     write_nb("09_supply_budget.ipynb", nb09())
     write_nb("10_time_domain.ipynb", nb10())
     write_nb("11_limits_and_faults.ipynb", nb11())
-    write_nb("12_kitherm_mosfets.ipynb", nb12())
-    write_nb("13_betterspice.ipynb", nb13())
+    write_nb("12_kicad_pcb.ipynb", nb_pcb())
+    write_nb("13_backplane_routing.ipynb", nb_route())
+    write_nb("14_kitherm_mosfets.ipynb", nb12())
+    write_nb("15_betterspice.ipynb", nb13())
 
 
 if __name__ == "__main__":
