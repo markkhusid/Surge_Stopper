@@ -1,0 +1,20 @@
+LTspice 24.0.12 for Windows
+Circuit: * Z:\home\haxor\Documents\Engineering\Surge_Stopper\results\ltspice_preview\mc_002.asc
+Start Time: Thu Dec 24 18:08:06 2026
+solver = Normal
+Maximum thread count: 6
+tnom = 27
+temp = 27
+method = modified trap
+Direct Newton iteration for .op point succeeded.
+Heightened Def Con from 0.170205 to 0.170205
+Heightened Def Con from 0.170412 to 0.170412
+
+vout_pre: AVG(v(out))=11.673 FROM 0.05 TO 0.09
+vout_surge: AVG(v(out))=12.7587 FROM 0.12 TO 0.2
+i_surge: AVG(i(rload))=3.1897 FROM 0.12 TO 0.2
+vtmr_end: v(tmr)=1.33015 at 0.25
+p_est: AVG((v(in)-v(out))*i(rload))=182.881 FROM 0.12 TO 0.2
+
+Total elapsed time: 0.512 seconds.
+

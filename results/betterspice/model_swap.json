@@ -1,0 +1,5 @@
+{
+ "swapped": true,
+ "reason": "U1: no .subckt or .model named LTC4364-2 in LTC4364-2.sub.",
+ "note": "ngspice could not run the encrypted LTC4364-2.sub (U1: no .subckt or .model named LTC4364-2). Only U1's model was replaced with the behavioral subcircuit. Resistors, capacitors, MOSFET models, the zener, the connectors, and the hand-drawn PWL were not replaced."
+}

@@ -1,0 +1,22 @@
+* LTC4364 closed-form check. Behavioral only.
+* FB divider is driven at the analytical clamp. v(fb) should be the servo.
+Vout out 0 DC 26.801102
+R5 out fb 102000
+R6 fb 0 4990
+Vin in 0 DC 12
+R1 in uv 383000
+R10 uv ov 90900
+R2 ov 0 10000
+Itmr 0 tmr DC 0.0001696
+Ctmr tmr 0 6.8e-06
+Rbleed tmr 0 1e15
+.ic v(tmr)=0
+.control
+op
+print v(fb) v(uv) v(ov)
+tran 20u 0.070365566 uic
+meas tran t_cross when v(tmr)=1.35 rise=1
+print t_cross
+wrdata wave.txt v(out) v(tmr) v(fb)
+.endc
+.end

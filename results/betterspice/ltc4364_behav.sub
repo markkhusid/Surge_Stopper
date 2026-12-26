@@ -1,0 +1,26 @@
+* Behavioral LTC4364-2 inside the imported hand-drawn sheet.
+* Pin order is the X-line order, not the datasheet order:
+* UV SOURCE DGATE OUT SENSE OV VCC HGATE SHDN FB FLT TMR ENOUT GND
+* Gain 14.6 holds R3 near 50 mV. Rb keeps that VCVS off the NPN junction.
+* 170 uA into the sheet's 6.8 uF C2 reaches 1.35 V in about 54 ms.
+* After that the gate rail is pulled down and the timer current holds TMR up.
+.subckt LTC4364-2 UV SOURCE DGATE OUT SENSE OV VCC HGATE SHDN FB FLT TMR ENOUT GND
+Esrc src 0 SOURCE 0 1
+Vhi hip src DC 12
+Rlim hip hi 470
+Rhg HGATE hi 2.2k
+Rdg DGATE hi 2.2k
+Ebe sens SOURCE SENSE OUT 14.6
+Rb sens base 220
+Qlim hi base SOURCE QLIM
+.model QLIM NPN(IS=1e-14 BF=200 VAF=50)
+Btm 0 TMR I={170e-6*max(0.5+0.5*tanh((v(SENSE,OUT)-0.040)/0.003),0.5+0.5*tanh((v(TMR)-1.05)/0.04))*(0.5+0.5*tanh((1.55-v(TMR))/0.04))}
+Rbl TMR 0 10Meg
+Boff hi src I={v(hi,src)*0.02*(0.5+0.5*tanh((v(TMR)-1.35)/0.02))}
+Rsh SHDN VCC 100k
+Ruv UV 0 10Meg
+Rov OV 0 10Meg
+Rfb FB 0 10Meg
+Rflt FLT 0 10Meg
+Ren ENOUT 0 10Meg
+.ends

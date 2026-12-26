@@ -1,0 +1,28 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+.DS_Store
+
+# KiCad scratch. The nested kicad/.git stays on disk for Backplane and is not part of this repo.
+kicad/.history/
+kicad/.git/
+*.kicad_prl
+*-backups/
+fp-info-cache
+*.lck
+
+# Generated thermal meshes and Elmer fields. The project JSON and scripts stay.
+thermal/thermal_sim/
+thermal/transient/
+
+# Encrypted LTC4364 model. It is copied beside a deck at runtime and is not redistributed.
+results/ltspice_preview/LTC4364-2.sub
+
+# Symlinks into the local LTspice library.
+results/betterspice/cmp
+results/betterspice/sub
+results/betterspice/LTspice
+
+# Analog Devices datasheet.
+Datasheets/*.pdf

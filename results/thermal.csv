@@ -1,0 +1,10 @@
+ref,case,P_W,limit_W,basis,status
+Q1,12 V conduction,0.7897500525099733,,"RDS max, I²R",n/a
+Q2,12 V conduction,0.3024574669187146,,"RDS max, I²R",n/a
+R3,12 V conduction,0.08401596303297629,0.5,sense resistor,PASS
+Q1,92 V while the timer runs,358.84999999999997,,"linear-mode surge, RDS not used for VDS",n/a
+Q2,92 V while the timer runs,0.8999999999999999,,ideal diode still enhanced,n/a
+R3,92 V while the timer runs,0.25,0.5,at the current limit,PASS
+D1,92 V zener,0.8045636363636365,2.5,"Vz min, ICC = 0",PASS
+R9,92 V feed,0.34125454545454564,0.125,assumed 0.25 W package,FAIL
+U1,12 V supply,0.0083895,,ICC max times VCC,n/a

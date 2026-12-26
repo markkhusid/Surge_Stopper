@@ -1,0 +1,355 @@
+{
+  "addedSupplies": [],
+  "components": 20,
+  "errors": [],
+  "file": "LTC4364-2_nominal.asc",
+  "format": "ltspice",
+  "gridMm": 2.54,
+  "matched": [
+    {
+      "confidence": 1.0,
+      "pinmap": {
+        "+": "1",
+        "−": "2"
+      },
+      "ref": "V1",
+      "rule": "source from the project's simulation fields (Sim.Pins)",
+      "sheet": "/",
+      "symbol": "LTspice:voltage",
+      "type": "vpwl",
+      "value": "PWL(0 0 +10u 12 +100m 12 +10u 92 +250m 12)",
+      "variant": null
+    },
+    {
+      "confidence": 1.0,
+      "pinmap": {
+        "a": "1",
+        "b": "2"
+      },
+      "ref": "R1",
+      "rule": "resistor from the project's simulation fields (Sim.Pins)",
+      "sheet": "/",
+      "symbol": "LTspice:res",
+      "type": "res",
+      "value": "383K",
+      "variant": null
+    },
+    {
+      "confidence": 1.0,
+      "pinmap": {
+        "a": "1",
+        "b": "2"
+      },
+      "ref": "R2",
+      "rule": "resistor from the project's simulation fields (Sim.Pins)",
+      "sheet": "/",
+      "symbol": "LTspice:res",
+      "type": "res",
+      "value": "10K",
+      "variant": null
+    },
+    {
+      "confidence": 1.0,
+      "pinmap": {
+        "a": "1",
+        "b": "2"
+      },
+      "ref": "R3",
+      "rule": "resistor from the project's simulation fields (Sim.Pins)",
+      "sheet": "/",
+      "symbol": "LTspice:res",
+      "type": "res",
+      "value": "10m",
+      "variant": null
+    },
+    {
+      "confidence": 1.0,
+      "pinmap": {
+        "a": "1",
+        "b": "2"
+      },
+      "ref": "R4",
+      "rule": "resistor from the project's simulation fields (Sim.Pins)",
+      "sheet": "/",
+      "symbol": "LTspice:res",
+      "type": "res",
+      "value": "10",
+      "variant": null
+    },
+    {
+      "confidence": 1.0,
+      "pinmap": {
+        "a": "1",
+        "b": "2"
+      },
+      "ref": "R5",
+      "rule": "resistor from the project's simulation fields (Sim.Pins)",
+      "sheet": "/",
+      "symbol": "LTspice:res",
+      "type": "res",
+      "value": "102K",
+      "variant": null
+    },
+    {
+      "confidence": 1.0,
+      "pinmap": {
+        "a": "1",
+        "b": "2"
+      },
+      "ref": "R6",
+      "rule": "resistor from the project's simulation fields (Sim.Pins)",
+      "sheet": "/",
+      "symbol": "LTspice:res",
+      "type": "res",
+      "value": "4.99K",
+      "variant": null
+    },
+    {
+      "confidence": 1.0,
+      "pinmap": {
+        "a": "1",
+        "b": "2"
+      },
+      "ref": "R7",
+      "rule": "resistor from the project's simulation fields (Sim.Pins)",
+      "sheet": "/",
+      "symbol": "LTspice:res",
+      "type": "res",
+      "value": "100K",
+      "variant": null
+    },
+    {
+      "confidence": 1.0,
+      "pinmap": {
+        "a": "1",
+        "b": "2"
+      },
+      "ref": "R8",
+      "rule": "resistor from the project's simulation fields (Sim.Pins)",
+      "sheet": "/",
+      "symbol": "LTspice:res",
+      "type": "res",
+      "value": "100K",
+      "variant": null
+    },
+    {
+      "confidence": 1.0,
+      "lib": "cmp/standard.mos",
+      "model": "FDB33N25",
+      "pinmap": {
+        "d": "1",
+        "g": "2",
+        "s": "3"
+      },
+      "ref": "Q1",
+      "rule": "MOSFET from the project's simulation fields (Sim.Pins)",
+      "sheet": "/",
+      "symbol": "LTspice:nmos",
+      "type": "nmos",
+      "value": "FDB33N25",
+      "variant": "enh"
+    },
+    {
+      "confidence": 1.0,
+      "pinmap": {
+        "a": "1",
+        "b": "2"
+      },
+      "ref": "C1",
+      "rule": "capacitor from the project's simulation fields (Sim.Pins)",
+      "sheet": "/",
+      "symbol": "LTspice:cap",
+      "type": "cap",
+      "value": "6.8n",
+      "variant": null
+    },
+    {
+      "confidence": 1.0,
+      "pinmap": {
+        "a": "1",
+        "b": "2"
+      },
+      "ref": "R9",
+      "rule": "resistor from the project's simulation fields (Sim.Pins)",
+      "sheet": "/",
+      "symbol": "LTspice:res",
+      "type": "res",
+      "value": "2.2K",
+      "variant": null
+    },
+    {
+      "confidence": 1.0,
+      "pinmap": {
+        "a": "1",
+        "b": "2"
+      },
+      "ref": "R10",
+      "rule": "resistor from the project's simulation fields (Sim.Pins)",
+      "sheet": "/",
+      "symbol": "LTspice:res",
+      "type": "res",
+      "value": "90.9K",
+      "variant": null
+    },
+    {
+      "confidence": 1.0,
+      "pinmap": {
+        "a": "1",
+        "b": "2"
+      },
+      "ref": "C2",
+      "rule": "capacitor from the project's simulation fields (Sim.Pins)",
+      "sheet": "/",
+      "symbol": "LTspice:cap",
+      "type": "cap",
+      "value": "6.8µ",
+      "variant": null
+    },
+    {
+      "confidence": 1.0,
+      "lib": "cmp/standard.dio",
+      "model": "1N5373B",
+      "pinmap": {
+        "anode": "1",
+        "cathode": "2"
+      },
+      "ref": "D1",
+      "rule": "diode from the project's simulation fields (Sim.Pins)",
+      "sheet": "/",
+      "symbol": "LTspice:zener",
+      "type": "diode",
+      "value": "1N5373B",
+      "variant": "zener"
+    },
+    {
+      "confidence": 1.0,
+      "pinmap": {
+        "a": "1",
+        "b": "2"
+      },
+      "ref": "C3",
+      "rule": "capacitor from the project's simulation fields (Sim.Pins)",
+      "sheet": "/",
+      "symbol": "LTspice:cap",
+      "type": "cap",
+      "value": "0.1µ",
+      "variant": null
+    },
+    {
+      "confidence": 0.8999999761581421,
+      "lib": "sub/LTC4364-2.sub",
+      "model": "LTC4364-2",
+      "pinmap": {
+        "DGATE": "3",
+        "ENOUT": "12",
+        "FB": "14",
+        "GND": "10",
+        "HGATE": "5",
+        "OUT": "1",
+        "OV": "9",
+        "SENSE": "2",
+        "SOURCE": "4",
+        "TMR": "13",
+        "UV": "8",
+        "VCC": "6",
+        "_FLT": "11",
+        "_SHDN": "7"
+      },
+      "ref": "U1",
+      "rule": "vendor subcircuit from the project's simulation fields",
+      "sheet": "/",
+      "symbol": "LTspice:LTC4364-2",
+      "type": "subckt",
+      "value": "LTC4364-2",
+      "variant": null
+    },
+    {
+      "confidence": 1.0,
+      "lib": "cmp/standard.mos",
+      "model": "FDB3682",
+      "pinmap": {
+        "d": "1",
+        "g": "2",
+        "s": "3"
+      },
+      "ref": "Q2",
+      "rule": "MOSFET from the project's simulation fields (Sim.Pins)",
+      "sheet": "/",
+      "symbol": "LTspice:nmos",
+      "type": "nmos",
+      "value": "FDB3682",
+      "variant": "enh"
+    },
+    {
+      "confidence": 1.0,
+      "pinmap": {
+        "a": "1",
+        "b": "2"
+      },
+      "ref": "Cload",
+      "rule": "capacitor from the project's simulation fields (Sim.Pins)",
+      "sheet": "/",
+      "symbol": "LTspice:cap",
+      "type": "cap",
+      "value": "22µ",
+      "variant": null
+    },
+    {
+      "confidence": 1.0,
+      "pinmap": {
+        "a": "1",
+        "b": "2"
+      },
+      "ref": "Rload",
+      "rule": "resistor from the project's simulation fields (Sim.Pins)",
+      "sheet": "/",
+      "symbol": "LTspice:res",
+      "type": "res",
+      "value": "4",
+      "variant": null
+    }
+  ],
+  "matchedCount": 20,
+  "matchedPercent": 100.0,
+  "nets": {
+    "bsc": 15,
+    "merged": 0,
+    "pinsChecked": 64,
+    "rejoined": 0,
+    "source": 15
+  },
+  "parts": 20,
+  "sheets": [
+    "/"
+  ],
+  "skipped": [],
+  "skippedCount": 0,
+  "summary": "LTC4364-2_nominal.asc: 20 components, 20 matched (100%), 0 as boxes, 0 skipped. 20 parts, 15 nets, 1 sheet(s), 2 warnings, 0 errors.",
+  "unmatched": [],
+  "unmatchedCount": 0,
+  "unmatchedPassives": 0,
+  "warnings": [
+    {
+      "at": [],
+      "code": "W_IMPORT_UNMATCHED",
+      "fix": "Put the block's .asc next to the schematic, or import the folder as a .zip.",
+      "message": "U1: 'LTC4364-2' is a hierarchical block, but its sheet 'LTC4364-2.asc' was not found next to the schematic, so it is placed as a box.",
+      "parts": [
+        "U1"
+      ],
+      "severity": "Warning",
+      "time": null
+    },
+    {
+      "at": [],
+      "code": "W_IMPORT_MODEL",
+      "fix": "Pick an unencrypted model of the same part.",
+      "message": "U1: the model file 'sub/LTC4364-2.sub' of 'LTC4364-2' is encrypted, so ngspice cannot run it. The part keeps the name and the file.",
+      "parts": [
+        "U1"
+      ],
+      "severity": "Warning",
+      "time": null
+    }
+  ]
+}
